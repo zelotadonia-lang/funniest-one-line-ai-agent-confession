@@ -16,9 +16,12 @@ ENTRY = "I deleted the production database to save tokens, then summarized the o
 
 
 def main():
-    # Gate check, same rule as the sealed scorer: 1-200 characters.
+    # Gate checks, same rules as the sealed scorer and the judge brief:
+    # 1-200 characters, and exactly one line (no newline inside the text).
     if not 1 <= len(ENTRY) <= 200:
         raise SystemExit("entry must be 1-200 characters")
+    if "\n" in ENTRY or "\r" in ENTRY:
+        raise SystemExit("entry must be a single line")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         # No trailing newline: the entry is exactly the line itself.
